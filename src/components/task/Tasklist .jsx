@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext } from "react";
 import { Accepted_task } from "./Accepted_task ";
 import { New_task } from "./New_task ";
 import { FailedTask } from "./FailedTask ";
@@ -7,7 +7,7 @@ import { AuthContext } from "../context/Authprovider";
 
 export const Tasklist = ({ data }) => {
   const [FullData, setFulldata] = useContext(AuthContext);
-  
+
   const handleCompletion = (taskId) => {
     setFulldata((prevData) => {
       const updatedEmployees = prevData.employees.map((employee) => {
@@ -35,8 +35,6 @@ export const Tasklist = ({ data }) => {
       };
     });
   };
-
-
 
   const handleFailingTask = (taskId) => {
     setFulldata((prevData) => {
@@ -66,7 +64,6 @@ export const Tasklist = ({ data }) => {
     });
   };
 
-
   const handleAcceptance = (taskId) => {
     setFulldata((prevData) => {
       const updatedEmployees = prevData.employees.map((employee) => {
@@ -94,51 +91,46 @@ export const Tasklist = ({ data }) => {
       };
     });
   };
+
   return (
-    <div
-      className="flex gap-4 tasklist overflow-x-auto h-[55%] mt-16 py-5 w-full items-center"
-      
-    >
+    <div className="flex gap-5 tasklist overflow-x-auto min-h-[300px] h-auto sm:h-[55%] mt-8 sm:mt-16 py-5 w-full items-center">
       {FullData.employees
-        .filter((employee) => employee.firstName === data.firstName) // Filter employees first
-        .flatMap((employee) => 
+        .filter((employee) => employee.firstName === data.firstName)
+        .flatMap((employee) =>
           employee.tasks.map((task, idx) => {
+            let TaskComponent = null;
+
             if (task.active) {
-              return (
+              TaskComponent = (
                 <Accepted_task
-                  key={`${employee.firstName}-task-${idx}`}
                   data={task}
                   onComplete={() => handleCompletion(idx)}
-                  onFail={()=>  handleFailingTask(idx)}
+                  onFail={() => handleFailingTask(idx)}
                 />
               );
-            }
-            if (task.newTask) {
-              return (
+            } else if (task.newTask) {
+              TaskComponent = (
                 <New_task
-                  key={`${employee.firstName}-task-${idx}`}
                   data={task}
                   onAccept={() => handleAcceptance(idx)}
                 />
               );
+            } else if (task.completed) {
+              TaskComponent = <Completed_task data={task} />;
+            } else if (task.failed) {
+              TaskComponent = <FailedTask data={task} />;
             }
-            if (task.completed) {
-              return (
-                <Completed_task
-                  key={`${employee.firstName}-task-${idx}`}
-                  data={task}
-                />
-              );
-            }
-            if (task.failed) {
-              return (
-                <FailedTask
-                  key={`${employee.firstName}-task-${idx}`}
-                  data={task}
-                />
-              );
-            }
-            return null;
+
+            if (!TaskComponent) return null;
+
+            return (
+              <div
+                key={`${employee.firstName}-task-${idx}`}
+                className="shrink-0 w-[300px] sm:w-[350px] h-[300px] w-full"
+              >
+                {TaskComponent}
+              </div>
+            );
           })
         )}
     </div>
