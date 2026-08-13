@@ -5,7 +5,7 @@ import { DesignedTask } from '../sections/DesignedTask '
 
 export const Admin  = (props) => {
   return (
-    <div className='h-full  p-7 bg-[#141313] '>
+    <div className='h-full py-10 px-7 bg-[#141313] '>
         <Header changeUser={props.changeUser}/>
         <Form />
         <DesignedTask /> 
