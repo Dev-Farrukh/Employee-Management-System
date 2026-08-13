@@ -22,5 +22,7 @@
   * {
     scrollbar-width: thin;
     scrollbar-color:  #1f2937 #141313;
+    margin: 0;
+    padding: 0;
   }
   

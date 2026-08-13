@@ -6,7 +6,7 @@ import { Tasklist } from "../task/Tasklist ";
 
 export const Employee = ( props) => {
   return (
-    <div className="bg-[#1C1C1C] h-screen p-10">
+    <div className="bg-[#1C1C1C] min-h-screen p-10">
       <Header changeUser={props.changeUser} data={props.EmployessData} />
       <TaskBox data={props.EmployessData} />
       <Tasklist data={props.EmployessData} />
